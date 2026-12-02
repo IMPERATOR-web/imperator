@@ -353,13 +353,32 @@
 }
 
 @media (max-width: 520px) {
+  .footer { margin-top: 64px; }
   .footer__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+    padding-top: 44px;
+    padding-bottom: 32px;
   }
+  .footer__brand { grid-column: 1 / -1; }
+  .footer__col li { margin-bottom: 10px; }
   .footer__bottom {
     flex-direction: column;
     gap: 16px;
+    text-align: center;
   }
+  .footer__legal {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+  }
+}
+
+/* Very narrow phones: keep header controls on one row */
+@media (max-width: 400px) {
+  .header__inner { gap: 10px; }
+  .header__tools { gap: 6px; }
+  .logo svg { width: 34px; height: auto; }
 }
 
 /* ========== Extra buttons ========== */

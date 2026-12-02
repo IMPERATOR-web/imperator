@@ -608,3 +608,53 @@
   from { background-position: 100% 0; }
   to { background-position: -100% 0; }
 }
+
+/* ========== Phones ========== */
+@media (max-width: 640px) {
+  .hero { padding-bottom: 56px; }
+  .hero__frame { height: min(70vh, 460px); }
+  .hero__slide { padding: 0 20px 70px; }
+  .hero__slide::before {
+    background: linear-gradient(0deg, rgba(5, 15, 40, 0.7) 0%, rgba(5, 15, 40, 0.15) 60%, transparent 100%);
+  }
+  .hero__title { font-size: 26px; line-height: 1.15; }
+  .hero__dots { right: 20px; bottom: 20px; }
+  .hero__btn { left: 20px; right: 20px; min-width: 0; }
+
+  .designs { margin-top: 40px; }
+  .tabs { width: 100%; }
+  .tab { flex: 1; padding: 0 12px; }
+  .add-btn { width: 100%; justify-content: center; }
+  .designs__empty { padding: 24px 20px; }
+  .carousel__arrow { top: calc((100vw - 40px) * 217 / 383 / 2); }
+  .house-card h3 { margin-top: 14px; font-size: 22px; }
+
+  .promo { margin-top: 56px; }
+  .promo__media { height: 220px; }
+  .promo__panel { padding: 32px 20px; }
+  .promo__panel h2 { font-size: 26px; }
+  .promo__panel p { margin-top: 18px; }
+  .promo__btn { width: 100%; margin-top: 20px; }
+
+  .features { gap: 36px; margin-top: 64px; }
+  .features__headline { font-size: 20px; }
+  .features__grid { margin-top: 36px; gap: 28px; }
+
+  .catalogue { gap: 0; margin-top: 64px; padding: 0 20px; }
+  .catalogue__content { padding: 32px 0 24px; }
+  .catalogue h2 { font-size: 26px; }
+  .catalogue p { margin: 12px 0 24px; }
+  .catalogue .btn { width: 100%; }
+  .catalogue__media img { height: 220px; }
+
+  .gslider { margin-top: 64px; }
+  .gslider__center { margin-inline: 0; }
+  .gslider__center img { height: 240px; }
+  .gslider__arrow.slider-arrow--prev { left: 0; }
+  .gslider__arrow.slider-arrow--next { right: 0; }
+
+  .seo { margin-top: 64px; }
+  .seo .section-title { font-size: 24px; }
+  .seo__subtitle { font-size: 20px; margin-bottom: 20px; }
+  .seo p { line-height: 1.75; }
+}
