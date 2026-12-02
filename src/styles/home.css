@@ -539,9 +539,6 @@
   right: 10px;
   display: flex;
   gap: 6px;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.2s, transform 0.2s;
 }
 
 .house-card:hover .house-card__actions,
