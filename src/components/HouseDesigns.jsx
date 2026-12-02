@@ -29,10 +29,16 @@ export default function HouseDesigns() {
   const [deleteError, setDeleteError] = useState('')
   const visible = useVisibleCount()
 
-  const [category, setCategory] = useState('garden')
+  // null = the visitor has not picked a tab yet: open the first tab that has designs
+  const [picked, setPicked] = useState(null)
   const [index, setIndex] = useState(0)
   const [editing, setEditing] = useState(null) // null | 'new' | house object
   const [deleting, setDeleting] = useState(null) // null | house object
+
+  const countOf = (cat) => houses.filter((h) => h.category === cat).length
+  const category = picked ?? CATEGORIES.find((cat) => countOf(cat) > 0) ?? CATEGORIES[0]
+  const setCategory = setPicked
+  const otherCategory = CATEGORIES.find((cat) => cat !== category && countOf(cat) > 0)
 
   const items = houses.filter((h) => h.category === category)
   const max = Math.max(0, items.length - visible)
@@ -112,6 +118,11 @@ export default function HouseDesigns() {
       ) : items.length === 0 ? (
         <div className="designs__empty">
           <p>{c.empty}</p>
+          {otherCategory && (
+            <button className="btn btn--yellow" onClick={() => switchCategory(otherCategory)}>
+              {t.houses.tabs[otherCategory]} ({countOf(otherCategory)}) →
+            </button>
+          )}
           {isAdmin && (
             <button className="btn btn--navy" onClick={() => setEditing('new')}>
               <Plus /> {c.add}
