@@ -49,6 +49,7 @@ export default function Footer() {
         <div className="footer__legal">
           <span>© Trident {new Date().getFullYear()}</span>
           <a href="#privacy">{t.footer.privacy}</a>
+          <Link to="/admin">{t.footer.admin}</Link>
         </div>
         <div className="footer__social">
           <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook /></a>

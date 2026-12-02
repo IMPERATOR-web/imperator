@@ -54,6 +54,20 @@ export const Close = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" {...base} strokeWidth="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
 )
 
+/* Admin icons */
+export const DashboardIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" {...base} strokeWidth="1.8"><rect x="3" y="3" width="7" height="9" /><rect x="14" y="3" width="7" height="5" /><rect x="14" y="12" width="7" height="9" /><rect x="3" y="16" width="7" height="5" /></svg>
+)
+export const HomeIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" {...base} strokeWidth="1.8"><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></svg>
+)
+export const ExternalIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" {...base} strokeWidth="1.8"><path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14v6H4V6h6" /></svg>
+)
+export const LogoutIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" {...base} strokeWidth="1.8"><path d="M9 21H4V3h5" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></svg>
+)
+
 /* Feature icons (yellow line icons in the design) */
 export const QualityIcon = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" {...base}><circle cx="12" cy="9" r="6" /><circle cx="12" cy="9" r="3" /><path d="M8.5 14L7 22l5-3 5 3-1.5-8" /></svg>

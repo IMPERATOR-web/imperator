@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../context/LanguageContext'
 import { useHouses } from '../context/HousesContext'
+import { useAuth } from '../context/AuthContext'
 import SliderArrow from './SliderArrow'
 import HouseFormModal from './HouseFormModal'
 import Modal from './Modal'
@@ -23,6 +24,7 @@ export default function HouseDesigns() {
   const { t } = useLang()
   const c = t.crud
   const { houses, status, reload, addHouse, editHouse, removeHouse } = useHouses()
+  const { isAdmin } = useAuth() // visitors only view; edit controls show for a logged-in admin
   const [deleteBusy, setDeleteBusy] = useState(false)
   const [deleteError, setDeleteError] = useState('')
   const visible = useVisibleCount()
@@ -85,9 +87,11 @@ export default function HouseDesigns() {
             </button>
           ))}
         </div>
-        <button className="add-btn" onClick={() => setEditing('new')}>
-          <Plus /> {c.add}
-        </button>
+        {isAdmin && (
+          <button className="add-btn" onClick={() => setEditing('new')}>
+            <Plus /> {c.add}
+          </button>
+        )}
       </div>
 
       {status === 'loading' ? (
@@ -108,9 +112,11 @@ export default function HouseDesigns() {
       ) : items.length === 0 ? (
         <div className="designs__empty">
           <p>{c.empty}</p>
-          <button className="btn btn--navy" onClick={() => setEditing('new')}>
-            <Plus /> {c.add}
-          </button>
+          {isAdmin && (
+            <button className="btn btn--navy" onClick={() => setEditing('new')}>
+              <Plus /> {c.add}
+            </button>
+          )}
         </div>
       ) : (
         <div className="carousel">
@@ -122,19 +128,21 @@ export default function HouseDesigns() {
                   <article className="house-card" key={house.id}>
                     <div className="house-card__img">
                       <img src={house.image} alt={name} loading="lazy" />
-                      <div className="house-card__actions">
-                        <button onClick={() => setEditing(house)} aria-label={`${c.edit}: ${name}`} title={c.edit}>
-                          <Edit />
-                        </button>
-                        <button
-                          className="danger"
-                          onClick={() => openDelete(house)}
-                          aria-label={`${c.delete}: ${name}`}
-                          title={c.delete}
-                        >
-                          <Trash />
-                        </button>
-                      </div>
+                      {isAdmin && (
+                        <div className="house-card__actions">
+                          <button onClick={() => setEditing(house)} aria-label={`${c.edit}: ${name}`} title={c.edit}>
+                            <Edit />
+                          </button>
+                          <button
+                            className="danger"
+                            onClick={() => openDelete(house)}
+                            aria-label={`${c.delete}: ${name}`}
+                            title={c.delete}
+                          >
+                            <Trash />
+                          </button>
+                        </div>
+                      )}
                     </div>
                     <h3>{name}</h3>
                     <p>{house.desc}</p>

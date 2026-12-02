@@ -30,6 +30,39 @@ const en = {
     desc: 'A room where you can work, study, and design',
     items: ['Garden Room', 'Garden Salon', 'Commercial Workspace', 'Lake House', 'Forest House', 'Barn House'],
   },
+  admin: {
+    title: "Admin panel",
+    nav: {
+      dashboard: "Dashboard",
+      houses: "House designs",
+      viewSite: "View site",
+      logout: "Log out"
+    },
+    login: {
+      title: "Admin panel",
+      lead: "Enter the password to manage the site content.",
+      password: "Password",
+      submit: "Log in",
+      error: "Wrong password. Try again.",
+      back: "Back to the site"
+    },
+    dashboard: {
+      title: "Dashboard",
+      lead: "Overview of the house designs on the site.",
+      total: "All designs",
+      recent: "Recently added",
+      all: "All designs",
+      empty: "No designs yet."
+    },
+    houses: {
+      title: "House designs",
+      count: "{n} designs in total",
+      search: "Search by name or description",
+      all: "All categories",
+      actions: "Actions",
+      noResults: "Nothing found."
+    }
+  },
   crud: {
     add: 'Add design',
     edit: 'Edit',
@@ -84,6 +117,7 @@ const en = {
   footer: {
     address: '111A T. Shevchenko',
     houses: ['Garden House', 'Garden Salon', 'Commercial Workspace', 'Lake House', 'Forest House'],
+    admin: 'Admin',
     privacy: 'Privacy Policy',
   },
   styles: {
