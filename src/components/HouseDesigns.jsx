@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../context/LanguageContext'
 import { useHouses } from '../context/HousesContext'
+import { useAuth } from '../context/AuthContext'
 import SliderArrow from './SliderArrow'
 import HouseFormModal from './HouseFormModal'
 import Modal from './Modal'
@@ -23,6 +24,8 @@ export default function HouseDesigns() {
   const { t } = useLang()
   const c = t.crud
   const { houses, status, reload, addHouse, editHouse, removeHouse } = useHouses()
+  // Add / edit / delete are shown only to the site owner after logging in at /admin/login.
+  const { isAdmin } = useAuth()
   const [deleteBusy, setDeleteBusy] = useState(false)
   const [deleteError, setDeleteError] = useState('')
   const visible = useVisibleCount()
@@ -91,9 +94,11 @@ export default function HouseDesigns() {
             </button>
           ))}
         </div>
-        <button className="add-btn" onClick={() => setEditing('new')}>
+        {isAdmin && (
+          <button className="add-btn" onClick={() => setEditing('new')}>
             <Plus /> {c.add}
           </button>
+        )}
       </div>
 
       {status === 'loading' ? (
@@ -119,9 +124,11 @@ export default function HouseDesigns() {
               {t.houses.tabs[otherCategory]} ({countOf(otherCategory)}) →
             </button>
           )}
-          <button className="btn btn--navy" onClick={() => setEditing('new')}>
+          {isAdmin && (
+            <button className="btn btn--navy" onClick={() => setEditing('new')}>
               <Plus /> {c.add}
             </button>
+          )}
         </div>
       ) : (
         <div className="carousel">
@@ -133,7 +140,8 @@ export default function HouseDesigns() {
                   <article className="house-card" key={house.id}>
                     <div className="house-card__img">
                       <img src={house.image} alt={name} loading="lazy" />
-                      <div className="house-card__actions">
+                      {isAdmin && (
+                        <div className="house-card__actions">
                           <button onClick={() => setEditing(house)} aria-label={`${c.edit}: ${name}`} title={c.edit}>
                             <Edit />
                           </button>
@@ -146,6 +154,7 @@ export default function HouseDesigns() {
                             <Trash />
                           </button>
                         </div>
+                      )}
                     </div>
                     <h3>{name}</h3>
                     <p>{house.desc}</p>

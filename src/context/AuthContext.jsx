@@ -16,19 +16,19 @@ async function sha256(text) {
 }
 
 export function AuthProvider({ children }) {
-  const [isAdmin, setIsAdmin] = useState(() => sessionStorage.getItem(KEY) === '1')
+  const [isAdmin, setIsAdmin] = useState(() => localStorage.getItem(KEY) === '1')
 
   const login = async (password) => {
     const ok = (await sha256(password)) === PASSWORD_HASH
     if (ok) {
-      sessionStorage.setItem(KEY, '1')
+      localStorage.setItem(KEY, '1')
       setIsAdmin(true)
     }
     return ok
   }
 
   const logout = () => {
-    sessionStorage.removeItem(KEY)
+    localStorage.removeItem(KEY)
     setIsAdmin(false)
   }
 
