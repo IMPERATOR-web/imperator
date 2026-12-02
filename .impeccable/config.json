@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "lato",
+        "createdAt": "2026-12-02T13:33:37.623Z",
+        "reason": "Claude: the user's supplied design mockup (Главная.png) is set in Lato; matching it is the task"
+      }
+    ]
+  }
+}

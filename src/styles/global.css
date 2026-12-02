@@ -1,0 +1,189 @@
+/* ========== Theme variables ========== */
+:root {
+  --navy: #0b2458;
+  --navy-2: #13306e;
+  --yellow: #f4c84a;
+  --yellow-2: #e9b92c;
+
+  --bg: #ffffff;
+  --bg-alt: #f3f5f9;
+  --surface: #ffffff;
+  --heading: #0b2458;
+  --text: #3d4c6e;
+  --muted: #6c7a98;
+  --border: #e2e6ee;
+  --panel: #0b2458;
+  --btn: #0b2458;
+  --footer: #0b2458;
+  --shadow: 0 10px 30px rgba(11, 36, 88, 0.12);
+
+  --container: 1220px;
+  --header-h: 74px;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0a1020;
+  --bg-alt: #111a30;
+  --surface: #121b33;
+  --heading: #e8eefc;
+  --text: #c3cde3;
+  --muted: #8e9bba;
+  --border: #243152;
+  --panel: #15306b;
+  --btn: #1f4291;
+  --footer: #060b17;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+/* ========== Base ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  transition: background-color 0.3s, color 0.3s;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  color: var(--heading);
+  margin: 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+main {
+  min-height: 60vh;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 40px);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.section-title {
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 300;
+}
+
+/* ========== Buttons ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 0 46px;
+  border: 0;
+  font-size: 17px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--navy {
+  background: var(--btn);
+  color: #fff;
+}
+
+.btn--navy:hover {
+  background: var(--navy-2);
+}
+
+.btn--yellow {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+.btn--yellow:hover {
+  background: var(--yellow-2);
+}
+
+/* ========== Slider arrows ========== */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  transform: translateY(-50%);
+  transition: filter 0.2s;
+}
+
+.slider-arrow:hover {
+  filter: brightness(1.15);
+}
+
+.slider-arrow--prev {
+  background: var(--navy);
+  color: #fff;
+}
+
+[data-theme='dark'] .slider-arrow--prev {
+  background: var(--btn);
+}
+
+.slider-arrow--next {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
