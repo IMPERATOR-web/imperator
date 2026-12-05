@@ -2,6 +2,7 @@ import { Routes, Route, Outlet } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
+import Snowfall from './components/Snowfall'
 import Home from './pages/Home'
 import About from './pages/About'
 import Gallery from './pages/Gallery'
@@ -18,6 +19,7 @@ import AdminHouses from './admin/AdminHouses'
 function SiteLayout() {
   return (
     <>
+      <Snowfall />
       <Header />
       <main>
         <Outlet />
